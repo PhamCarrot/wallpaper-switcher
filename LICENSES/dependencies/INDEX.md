@@ -186,9 +186,10 @@ This inventory includes license files from the Cargo dependency graph resolved f
 | tiny-skia-path 0.11.4 | BSD-3-Clause | [Registry archive](https://static.crates.io/crates/tiny-skia-path/tiny-skia-path-0.11.4.crate) |
 | tinystr 0.8.4 | Unicode-3.0 | [Registry archive](https://static.crates.io/crates/tinystr/tinystr-0.8.4.crate) |
 | tinyvec 1.13.3 | Zlib OR Apache-2.0 OR MIT | [Registry archive](https://static.crates.io/crates/tinyvec/tinyvec-1.13.3.crate) |
-| toml 0.8.2 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml/toml-0.8.2.crate) |
-| toml_datetime 0.6.3 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml_datetime/toml_datetime-0.6.3.crate) |
-| toml_edit 0.20.2 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml_edit/toml_edit-0.20.2.crate) |
+| toml 0.8.23 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml/toml-0.8.23.crate) |
+| toml_datetime 0.6.11 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml_datetime/toml_datetime-0.6.11.crate) |
+| toml_edit 0.22.27 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml_edit/toml_edit-0.22.27.crate) |
+| toml_write 0.1.2 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/toml_write/toml_write-0.1.2.crate) |
 | tracing 0.1.44 | MIT | [Registry archive](https://static.crates.io/crates/tracing/tracing-0.1.44.crate) |
 | tracing-attributes 0.1.31 | MIT | [Registry archive](https://static.crates.io/crates/tracing-attributes/tracing-attributes-0.1.31.crate) |
 | tracing-core 0.1.36 | MIT | [Registry archive](https://static.crates.io/crates/tracing-core/tracing-core-0.1.36.crate) |
@@ -240,7 +241,7 @@ This inventory includes license files from the Cargo dependency graph resolved f
 | windows_x86_64_msvc 0.48.5 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/windows_x86_64_msvc/windows_x86_64_msvc-0.48.5.crate) |
 | windows_x86_64_msvc 0.52.6 | MIT OR Apache-2.0 | [Registry archive](https://static.crates.io/crates/windows_x86_64_msvc/windows_x86_64_msvc-0.52.6.crate) |
 | winit 0.30.13 | Apache-2.0 | [Registry archive](https://static.crates.io/crates/winit/winit-0.30.13.crate) |
-| winnow 0.5.40 | MIT | [Registry archive](https://static.crates.io/crates/winnow/winnow-0.5.40.crate) |
+| winnow 0.7.15 | MIT | [Registry archive](https://static.crates.io/crates/winnow/winnow-0.7.15.crate) |
 | xml-rs 0.8.29 | MIT | [Registry archive](https://static.crates.io/crates/xml-rs/xml-rs-0.8.29.crate) |
 | yazi 0.2.1 | Apache-2.0 OR MIT | [Registry archive](https://static.crates.io/crates/yazi/yazi-0.2.1.crate) |
 | zeno 0.3.3 | Apache-2.0 OR MIT | [Registry archive](https://static.crates.io/crates/zeno/zeno-0.3.3.crate) |

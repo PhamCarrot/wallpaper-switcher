@@ -10,7 +10,7 @@ keywords = ["wallpaper-engine", "gallery", "windows", "rose-pine", "desktop"]
 categories = ["gui", "multimedia"]
 
 [[bin]]
-name = "wallpaper-switcher-gpu-candidate"
+name = "wallpaper-switcher"
 path = "src/bin/gpu_candidate.rs"
 
 [dependencies]

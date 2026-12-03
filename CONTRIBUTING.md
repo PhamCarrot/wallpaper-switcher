@@ -21,7 +21,7 @@ pwsh -NoProfile -File scripts/dev.ps1 -Action Check
   filter, detail or theme code — that belongs to `WallpaperCoordinator`.
 - Keep `--preview` fully isolated (separate profile, no Apply, no global
   hooks) and keep the v4 state schema backward compatible.
-- Don't commit secrets or machine-specific files. Agent working notes
+- Don't commit secrets or machine-specific files. Local working notes
   and `target/` are already ignored.
 
 ## Dependency licenses

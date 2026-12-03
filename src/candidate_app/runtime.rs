@@ -95,6 +95,8 @@ pub(super) fn parse_launch_policy(arguments: &[String]) -> Result<LaunchPolicy, 
 }
 
 const LAUNCH_MARKER: &str = "candidate-launch-mode.toml";
+// Keep the existing state filename; the executable rename must not orphan saved profiles.
+const STARTUP_STATE_FILE: &str = "candidate-state.toml";
 
 #[derive(serde::Serialize, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -344,24 +346,12 @@ fn boot(
             .collect(),
         ..Default::default()
     };
-    let candidate_runtime = std::env::current_exe()
-        .ok()
-        .and_then(|path| {
-            path.file_stem()
-                .map(|stem| stem.to_string_lossy().into_owned())
-        })
-        .is_some_and(|stem| stem.contains("gpu-candidate"));
     let shell_hooks = launch_policy.shell_hooks_enabled(
-        !candidate_runtime
-            || arguments
-                .iter()
-                .any(|argument| argument.eq_ignore_ascii_case("--shell-hooks")),
+        arguments
+            .iter()
+            .any(|argument| argument.eq_ignore_ascii_case("--shell-hooks")),
     );
-    let loaded_config = if candidate_runtime {
-        Config::load_read_only_with_diagnostics()
-    } else {
-        Config::load_with_diagnostics()
-    };
+    let loaded_config = Config::load_read_only_with_diagnostics();
     let config_load_diagnostic = loaded_config.diagnostic.clone().or_else(|| {
         matches!(
             loaded_config.source,
@@ -370,11 +360,7 @@ fn boot(
         .then(|| "Configuration fell back to defaults after a load failure.".to_string())
     });
     let config = loaded_config.config;
-    let state_path = Config::config_dir().join(if candidate_runtime {
-        "candidate-state.toml"
-    } else {
-        "state.toml"
-    });
+    let state_path = Config::config_dir().join(STARTUP_STATE_FILE);
     let poster_cache_dir = Config::cache_dir().join("posters");
     // Diagnostic catalog setup retains its existing fresh-scan semantics.
     let snapshot_path =
@@ -464,11 +450,7 @@ fn boot(
         tray::set_event_handler(move |action| {
             let _ = tray_tx.unbounded_send(Wake::Tray(action));
         });
-        let result = if candidate_runtime {
-            tray::create_gpu_candidate(state.automation_intent().random_enabled)
-        } else {
-            tray::create(state.automation_intent().random_enabled)
-        };
+        let result = tray::create(state.automation_intent().random_enabled);
         result.map_err(|error| log_debug(&error)).ok()
     } else {
         if launch_policy.is_preview() {
@@ -922,18 +904,7 @@ fn configure_candidate_runtime(candidate: &std::path::Path) {
 }
 
 fn load_startup_state() -> candidate_state::StateLoadOutcome {
-    let candidate_runtime = std::env::current_exe()
-        .ok()
-        .and_then(|path| {
-            path.file_stem()
-                .map(|stem| stem.to_string_lossy().into_owned())
-        })
-        .is_some_and(|stem| stem.contains("gpu-candidate"));
-    CandidateState::load_with_diagnostics(&Config::config_dir().join(if candidate_runtime {
-        "candidate-state.toml"
-    } else {
-        "state.toml"
-    }))
+    CandidateState::load_with_diagnostics(&Config::config_dir().join(STARTUP_STATE_FILE))
 }
 
 pub(crate) fn run() -> iced::Result {
@@ -1084,7 +1055,7 @@ pub(crate) fn run() -> iced::Result {
         update_with_startup,
         view,
     )
-    .title("Wallpaper Switcher GPU Candidate")
+    .title("Wallpaper Switcher")
     .theme(theme)
     .style(application_style)
     .subscription(subscription)

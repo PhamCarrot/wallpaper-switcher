@@ -35,7 +35,7 @@ pwsh -NoProfile -File scripts/dev.ps1 -Action Build
 ```
 
 The binary is written to
-`target/build-cache/release/wallpaper-switcher-gpu-candidate.exe`.
+`target/build-cache/release/wallpaper-switcher.exe`.
 
 To look around without touching your desktop, run the isolated Preview
 (it uses a separate profile with wallpaper Apply and global hooks off):
@@ -47,6 +47,17 @@ pwsh -NoProfile -File scripts/dev.ps1 -Action Preview
 Then open **Settings → Library → Manage library** to add your picture
 and video folders. Wallpaper Engine projects are found automatically.
 See [config.example.toml](config.example.toml) for all options.
+
+When you are ready to use the app normally, run the built executable
+directly:
+
+```powershell
+& target/build-cache/release/wallpaper-switcher.exe
+```
+
+Unlike Preview, this run can apply wallpapers. The app lives in the system
+tray; press `Alt+W` to show or hide the gallery. Change the default
+`toggle_gallery` shortcut in `config.toml`.
 
 ## Contributing
 

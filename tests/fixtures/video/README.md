@@ -32,7 +32,7 @@ foreach ($filter in @(
     'p61_native_video',
     'p62_p63_native_engine_previews'
 )) {
-    cargo test --locked --offline --bin wallpaper-switcher-gpu-candidate $filter -- --ignored --nocapture --test-threads=1
+    cargo test --locked --offline --bin wallpaper-switcher $filter -- --ignored --nocapture --test-threads=1
     if ($LASTEXITCODE -ne 0) { throw "$filter exited with code $LASTEXITCODE" }
 }
 ```

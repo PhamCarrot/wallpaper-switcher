@@ -1,6 +1,6 @@
 # Architecture
 
-Wallpaper Switcher is a single Rust binary, `wallpaper-switcher-gpu-candidate`.
+Wallpaper Switcher is a single Rust binary, `wallpaper-switcher`.
 It is a tray-first desktop app: a GPU-rendered gallery picker, a coordinator
 that talks to Windows and Wallpaper Engine, and background workers that
 prepare posters and cache data.

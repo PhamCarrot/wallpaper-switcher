@@ -137,11 +137,3 @@ pub fn create(slideshow_enabled: bool) -> Result<TrayState, String> {
         "Wallpaper Switcher",
     )
 }
-
-pub fn create_gpu_candidate(slideshow_enabled: bool) -> Result<TrayState, String> {
-    create_with_identity(
-        slideshow_enabled,
-        0x49d3dc70_a670_46e7_a7ab_99ad646f6f5a,
-        "Wallpaper Switcher GPU Candidate",
-    )
-}

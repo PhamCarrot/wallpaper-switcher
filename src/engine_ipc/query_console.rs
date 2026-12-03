@@ -61,7 +61,7 @@ pub(super) fn readback(
         .parent()
         .and_then(Path::parent)
         .ok_or_else(|| ChildRunError::before_start("Missing sibling GPU executable"))?
-        .join("wallpaper-switcher-gpu-candidate.exe");
+        .join("wallpaper-switcher.exe");
     let started = Instant::now();
     let expires = unsafe { GetTickCount64() }.saturating_add(
         timeout

@@ -20,7 +20,7 @@ try {
     }
     $env:CARGO_NET_OFFLINE='true'
     switch($Action){
-        Build { & cargo build --locked --offline --release --bin wallpaper-switcher-gpu-candidate }
+        Build { & cargo build --locked --offline --release --bin wallpaper-switcher }
         Check { & cargo check --locked --offline --bins }
         CompileTests { & cargo test --locked --offline --no-run --bins --tests }
         Test {
@@ -30,9 +30,9 @@ try {
             if($LASTEXITCODE -ne 0){throw 'Theme contract tests failed'}
         }
         Preview {
-            & cargo build --locked --offline --release --bin wallpaper-switcher-gpu-candidate
+            & cargo build --locked --offline --release --bin wallpaper-switcher
             if($LASTEXITCODE -ne 0){throw 'Preview build failed'}
-            $binary=Join-Path $env:CARGO_TARGET_DIR 'release\wallpaper-switcher-gpu-candidate.exe'
+            $binary=Join-Path $env:CARGO_TARGET_DIR 'release\wallpaper-switcher.exe'
             if(-not(Test-Path -LiteralPath $binary -PathType Leaf)){throw 'Preview build did not produce the selected executable'}
             # Default is fresh; explicit reuse still passes the application's marker/owner guards.
             if([string]::IsNullOrEmpty($previous['WALLPAPER_SWITCHER_CONFIG_DIR'])){

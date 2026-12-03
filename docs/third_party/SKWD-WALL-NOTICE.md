@@ -84,7 +84,7 @@ complete application shell are not vendored.
 - SIL OFL-1.1 applies to the bundled font software.
 - Material Colors and crate dependencies keep their own licenses; see
   [THEME-ADAPTATION.md](../../LICENSES/THEME-ADAPTATION.md) and
-  [LICENSES/dependencies/INDEX.md](../../LICENSES/dependencies/INDEX.md).
+  [THIRD-PARTY-LICENSES.txt](../../LICENSES/THIRD-PARTY-LICENSES.txt).
 
 Packages containing these adaptations must retain this notice and the
 referenced license texts.

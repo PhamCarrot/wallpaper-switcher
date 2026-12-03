@@ -3,7 +3,7 @@ param([ValidateSet('Build','Check','Test','CompileTests','Preview')][string]$Act
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-$names=@('TEMP','TMP','WALLPAPER_SWITCHER_CONFIG_DIR','CARGO_BUILD_JOBS','CARGO_TARGET_DIR','CARGO_NET_OFFLINE')
+$names=@('TEMP','TMP','WALLPAPER_SWITCHER_CONFIG_DIR','CARGO_TARGET_DIR','CARGO_NET_OFFLINE')
 $previous=@{}
 foreach($name in $names){$previous[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}
 $location=Get-Location
@@ -14,7 +14,6 @@ try {
     $env:TEMP=Join-Path $isolation 't'
     $env:TMP=$env:TEMP
     $env:WALLPAPER_SWITCHER_CONFIG_DIR=Join-Path $isolation 'p'
-    $env:CARGO_BUILD_JOBS='1'
     if([string]::IsNullOrEmpty($previous['CARGO_TARGET_DIR'])){
         $env:CARGO_TARGET_DIR=Join-Path $root 'target\build-cache'
     }

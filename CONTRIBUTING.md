@@ -24,6 +24,19 @@ pwsh -NoProfile -File scripts/dev.ps1 -Action Check
 - Don't commit secrets or machine-specific files. Agent working notes
   and `target/` are already ignored.
 
+## Dependency licenses
+
+`LICENSES/THIRD-PARTY-LICENSES.txt` is the single dependency license
+inventory. When a change updates `Cargo.lock`, refresh that file's package
+inventory and the affected license or notice texts from the exact crate
+sources. The shipping package set is the unique output of:
+
+```powershell
+cargo tree --locked --target x86_64-pc-windows-msvc --edges normal,build --prefix none --format '{p}'
+```
+
+Do not recreate per-crate directories under `LICENSES/dependencies/`.
+
 ## Verify
 
 ```powershell

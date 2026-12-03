@@ -63,7 +63,7 @@ The Windows prototype is supporting evidence and has no local Git binding to the
 
 ## Packed poster tiles and compression · P1.4
 
-The packed far atlas and capability-gated BC1/BC7 choices follow the supplied skwd-wall beta.24 rendering and encoding designs (`src/rendering/scene/atlas.rs` and `src/contracts/preview/encoding.rs`). Wallpaper Switcher uses its own slot identity, worker, and runtime poster preparation. The Iced 0.14 wgpu compositor is vendored from crates.io (`3997291f318a8bc06fa522f5579836fb3feb94df`) with one local patch in `src/window/compositor.rs` to request the optional BC feature and retain the RGBA device fallback. Its MIT license is in `vendor/iced_wgpu/LICENSE`. The encoder uses locked `intel_tex_2` 0.5.0, with notices in `LICENSES/dependencies/`.
+The packed far atlas and capability-gated BC1/BC7 choices follow the supplied skwd-wall beta.24 rendering and encoding designs (`src/rendering/scene/atlas.rs` and `src/contracts/preview/encoding.rs`). Wallpaper Switcher uses its own slot identity, worker, and runtime poster preparation. The Iced 0.14 wgpu compositor is vendored from crates.io (`3997291f318a8bc06fa522f5579836fb3feb94df`) with one local patch in `src/window/compositor.rs` to request the optional BC feature and retain the RGBA device fallback. Its MIT license is in `vendor/iced_wgpu/LICENSE`. The encoder uses locked `intel_tex_2` 0.5.0, with notices in `LICENSES/THIRD-PARTY-LICENSES.txt`.
 
 Preserve this notice, the pinned identity, applicable GPL source obligations, and the project's other license/font notices in packages containing these adaptations.
 

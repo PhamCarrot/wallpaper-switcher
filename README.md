@@ -64,4 +64,4 @@ Parts of the gallery are adapted from
 [skwd-wall](https://github.com/liixini/skwd-wall) — thank you to its author.
 See the [reuse notice](docs/third_party/SKWD-WALL-NOTICE.md),
 [bundled font licenses](LICENSES/FONTS.md) and
-[dependency notices](LICENSES/dependencies/INDEX.md).
+[dependency notices](LICENSES/THIRD-PARTY-LICENSES.txt).
